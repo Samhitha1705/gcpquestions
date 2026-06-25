@@ -1,0 +1,651 @@
+1. BASIC GCP INTERVIEW QUESTIONS
+
+
+Q1. What is GCP?
+
+
+Answer:
+
+
+Google Cloud Platform (GCP) is Google's cloud computing platform that provides services such as:
+
+Compute
+Storage
+Networking
+Databases
+Security
+AI/ML
+
+It follows a pay-as-you-go model.
+
+
+Q2. What are the main services in GCP?
+
+Answer:
+
+Service	Purpose
+
+| Service         | Purpose            |
+| --------------- | ------------------ |
+| Compute Engine  | Virtual Machines   |
+| Cloud Storage   | Object Storage     |
+| GKE             | Kubernetes Service |
+| Cloud SQL       | Managed Database   |
+| BigQuery        | Data Warehouse     |
+| VPC             | Networking         |
+| IAM             | Access Management  |
+| Cloud Functions | Serverless         |
+
+
+
+Q3. Difference between Compute Engine and GKE?
+
+Answer:
+
+
+Compute Engine
+
+Provides VMs
+Need to manage OS
+Manual scaling
+
+
+
+GKE
+
+Managed Kubernetes
+Container orchestration
+Auto-scaling
+Auto-healing
+
+
+Q4. What is a Project in GCP?
+
+
+Answer:
+
+A Project is the basic resource container in GCP.
+
+Contains:
+
+VMs
+Storage Buckets
+Databases
+IAM Policies
+
+
+Every resource belongs to a project.
+
+
+Q5. What is a Region and Zone?
+
+
+Answer:
+
+Region
+
+Geographical area.
+
+Example:
+
+us-central1
+asia-south1
+
+Zone
+
+Specific data center inside a region.
+
+Example:
+
+us-central1-a
+us-central1-b
+
+One region can have multiple zones.
+
+
+2. COMPUTE ENGINE QUESTIONS
+
+
+Q6. How do you create a VM?
+
+Answer:
+
+Using:
+
+Console
+gcloud CLI
+Terraform
+
+Example:
+
+gcloud compute instances create web-server \
+--zone=us-central1-a \
+--machine-type=e2-medium
+
+Q7. What machine types have you used?
+
+Answer:
+
+Common:
+
+e2-micro
+e2-medium
+n2-standard
+c2-highcpu
+
+Choose based on:
+
+CPU
+Memory
+Cost
+
+Q8. Difference between Standard VM and Preemptible VM?
+
+Answer:
+
+Standard VM
+
+Always available
+Expensive
+
+Preemptible VM
+
+Cheap (up to 80% discount)
+Can be terminated anytime by Google
+
+Used for:
+
+Batch jobs
+Testing
+
+Q9. What is Managed Instance Group (MIG)?
+
+Answer:
+
+Group of identical VMs.
+
+Features:
+
+Auto-scaling
+Auto-healing
+Load balancing
+
+3. STORAGE QUESTIONS
+
+Q10. What is Cloud Storage?
+
+Answer:
+
+Object storage service used to store:
+
+Images
+Videos
+Backups
+Logs
+
+Q11. Storage Classes?
+
+Answer:
+
+| Class    | Usage               |
+| -------- | ------------------- |
+| Standard | Frequently accessed |
+| Nearline | Monthly access      |
+| Coldline | Rare access         |
+| Archive  | Long-term backup    |
+
+
+
+Q12. Difference between Persistent Disk and Cloud Storage?
+
+Answer:
+
+Persistent Disk:
+
+Attached to VM
+Block storage
+
+Cloud Storage:
+
+Object storage
+Accessible via API
+
+4. NETWORKING QUESTIONS
+
+Q13. What is VPC?
+
+Answer:
+
+Virtual Private Cloud.
+
+Provides:
+
+Private network
+Subnets
+Routing
+Firewall rules
+
+Q14. Difference between Public and Private IP?
+
+Answer:
+
+Public IP
+
+Accessible from internet.
+
+Private IP
+
+Accessible only within VPC.
+
+Q15. What is Cloud NAT?
+
+Answer:
+
+Allows private VMs to access internet without assigning public IPs.
+
+Q16. What is Load Balancer?
+
+Answer:
+
+Distributes traffic across multiple servers.
+
+Benefits:
+
+High availability
+Better performance
+
+5. IAM QUESTIONS
+
+Q17. What is IAM?
+
+Answer:
+
+Identity and Access Management.
+
+Controls:
+
+Who can access
+What resources
+What actions
+
+Q18. IAM Role Types?
+
+Answer:
+
+Primitive Roles
+
+Owner
+Editor
+Viewer
+
+Predefined Roles
+
+Specific permissions.
+
+
+Example:
+
+roles/storage.admin
+roles/compute.admin
+
+Custom Roles
+
+Created by organization.
+
+Q19. Principle of Least Privilege?
+
+Answer:
+
+Give only minimum permissions required.
+
+Example:
+
+Instead of Owner role:
+
+roles/storage.objectViewer
+
+6. GKE QUESTIONS
+
+Q20. What is GKE?
+
+Answer:
+
+Google Kubernetes Engine.
+
+Managed Kubernetes service.
+
+Features:
+
+Auto scaling
+Auto healing
+Node upgrades
+Monitoring
+
+
+Q21. What are Pods?
+
+Answer:
+
+Smallest deployable unit in Kubernetes.
+
+Contains:
+
+One or more containers
+
+Q22. What is a Deployment?
+
+Answer:
+
+Deployment manages Pods.
+
+Provides:
+
+Rolling updates
+Rollbacks
+Scaling
+
+Example:
+
+kubectl apply -f deployment.yaml
+
+
+Q23. Difference between Deployment and StatefulSet?
+
+
+Answer:
+
+Deployment:
+
+Stateless apps
+
+
+StatefulSet:
+
+Databases
+Stateful applications
+
+
+7. DEVOPS + GCP QUESTIONS
+
+Q24. How do you deploy applications in GCP?
+
+Answer:
+
+Typical flow:
+
+GitHub
+ ↓
+Jenkins
+ ↓
+Docker Build
+ ↓
+Artifact Registry
+ ↓
+GKE Deployment
+
+
+Q25. What is Artifact Registry?
+
+
+Answer:
+
+Stores:
+
+Docker images
+Maven packages
+NPM packages
+
+Replacement for Container Registry.
+
+
+Q26. How do you secure secrets?
+
+
+Answer:
+
+Use:
+
+Google Secret Manager
+
+
+Store:
+
+Passwords
+API Keys
+Tokens
+
+Never hardcode secrets.
+
+
+Q27. How do you monitor applications?
+
+Answer:
+
+
+Using:
+
+Cloud Monitoring
+Cloud Logging
+Alert Policies
+Dashboards
+
+
+8. TERRAFORM + GCP QUESTIONS
+
+
+Q28. How do you create infrastructure?
+
+Answer:
+
+Using Terraform.
+
+Example:
+
+resource "google_compute_instance" "vm" {
+  name         = "web"
+  machine_type = "e2-medium"
+  zone         = "us-central1-a"
+}
+
+
+
+Q29. What is Terraform State?
+
+
+Answer:
+
+Terraform stores infrastructure details in:
+
+terraform.tfstate
+
+Used to track resources.
+
+
+Q30. Where do you store Terraform State in GCP?
+
+
+Answer:
+
+Cloud Storage Bucket.
+
+Example:
+
+
+backend "gcs" {
+ bucket = "terraform-state"
+ prefix = "prod"
+}
+
+
+REAL-TIME SCENARIO QUESTIONS
+
+
+Scenario 1
+
+
+Interviewer:
+
+Production website is down. What will you check?
+
+
+Answer:
+
+
+Check Load Balancer
+Check Backend Health
+Check VM Status
+Check Firewall Rules
+Check Logs
+Check Monitoring Alerts
+
+
+Then identify root cause.
+
+
+Scenario 2
+
+Interviewer:
+
+
+CPU utilization suddenly becomes 95%.
+
+Answer:
+
+Check:
+
+
+Cloud Monitoring
+↓
+Top Processes
+↓
+Application Logs
+↓
+Traffic Spike
+↓
+Scale Out
+
+
+If required:
+
+Increase replicas
+or
+Increase VM size
+
+
+Scenario 3
+
+
+Interviewer:
+
+
+Developers accidentally deleted a VM.
+
+Answer:
+
+Check backups/snapshots
+Recover from snapshot
+Use Infrastructure as Code
+Recreate using Terraform
+
+
+Prevention:
+
+
+Least privilege IAM
+Resource protection
+
+
+Scenario 4
+
+Interviewer:
+
+One GKE pod keeps restarting.
+
+
+Answer:
+
+Check:
+
+
+kubectl get pods
+kubectl describe pod
+kubectl logs pod-name
+
+Possible causes:
+
+OOMKilled
+CrashLoopBackOff
+Wrong image
+Wrong environment variables
+
+
+Scenario 5
+
+
+Interviewer:
+
+
+Application is slow but VM is healthy.
+
+
+Answer:
+
+Investigate:
+
+Database latency
+Network latency
+Memory usage
+Thread exhaustion
+Slow queries
+
+
+Check Monitoring and Logs.
+
+ADVANCED 5+ YEARS QUESTIONS
+
+
+Q31. How would you design a highly available application in GCP?
+
+
+Answer:
+
+
+Global Load Balancer
+        |
+    GKE Cluster
+        |
+ Multiple Zones
+        |
+ Cloud SQL HA
+        |
+ Cloud Storage
+
+
+
+Benefits:
+
+No single point of failure
+Auto-scaling
+Disaster recovery
+
+
+Q32. How would you reduce GCP costs?
+
+Answer:
+
+Rightsize VMs
+Use Preemptible VMs
+Enable Autoscaling
+Remove unused disks
+Use Coldline/Archive Storage
+Use committed use discounts
+
+Q33. Explain a production migration you performed.
+
+Sample Answer:
+
+
+Migrated application from on-premises servers to GCP. Created infrastructure using Terraform, deployed containers on GKE, configured Load Balancer and Cloud SQL, implemented CI/CD through Jenkins, monitored using Cloud Monitoring, and reduced deployment time from hours to minutes.
+
+
+
